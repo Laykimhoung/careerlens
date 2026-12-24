@@ -1,388 +1,192 @@
-<p align="center">
-  <img src="frontend/public/favicon.svg" alt="CareerLens Logo" width="130" />
+<div align="center">
+
+<img src="frontend/public/favicon.svg" alt="CareerLens Logo" width="120" />
+
+# CareerLens
+
+**Full-stack university recruitment, Applicant Tracking System (ATS), and ML job-matching platform**  
+*Angkor University · Python Programming II Assignment · Python · Django 5.2 · React 19 · LightGBM · Telegram Bot*
+
+<p>
+  <img src="https://img.shields.io/badge/course-Python%20Programming%20II-3776AB?style=flat-square&labelColor=18191D" alt="Python Programming II Assignment" />
+  <img src="https://img.shields.io/badge/backend-Django%205.2%20%7C%20DRF-092E20?style=flat-square" alt="Django 5.2 and DRF" />
+  <img src="https://img.shields.io/badge/frontend-React%2019%20%7C%20Vite%208-18191D?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19 and Vite 8" />
+  <img src="https://img.shields.io/badge/ML-LightGBM%20%7C%20MiniLM-9C27B0?style=flat-square" alt="LightGBM and MiniLM" />
+  <img src="https://img.shields.io/badge/bot-%40careerlens__jobs__bot-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Bot" />
+  <img src="https://img.shields.io/badge/database-PostgreSQL%2016-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
 </p>
 
-# 🎓 CareerLens
+<p>
+  <a href="#about-the-project">About</a> •
+  <a href="#key-highlights">Key Highlights</a> •
+  <a href="#core-modules">Core Modules</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#live-deployments">Live Deployments</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#roles--workflows">Roles &amp; Workflows</a> •
+  <a href="#developers">Developers</a>
+</p>
 
-> **Full-Stack University Recruitment & Applicant Tracking System (ATS)**
-
-A modern full-stack recruitment platform engineered to connect university students, graduates, and tech employers. Streamlines the hiring lifecycle from job discovery and application tracking to technical interviews, job offers, resume diagnostics, and an interactive 24/7 Telegram recruitment bot.
-
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white) ![Frontend](https://img.shields.io/badge/Frontend-Vercel-black?logo=vercel&logoColor=white) ![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render&logoColor=black) ![Database](https://img.shields.io/badge/Database-Neon_PostgreSQL_16-4169E1?logo=postgresql&logoColor=white) ![Uptime](https://img.shields.io/badge/Uptime-100%25_Active-brightgreen?logo=uptimerobot&logoColor=white) ![Telegram Bot](https://img.shields.io/badge/Telegram_Bot-@careerlens__jobs__bot-26A5E4?logo=telegram&logoColor=white) ![AI](https://img.shields.io/badge/AI-Google_Gemini-4285F4?logo=google&logoColor=white)
-
----
-
-## 📑 Table of Contents
-
-- [🚀 Live Production Deployments](#-live-production-deployments)
-- [👥 Development Team & Responsibilities](#-development-team--responsibilities)
-- [🌟 Key Features](#-key-features)
-- [📐 System Architectures](#-system-architectures)
-  - [1. Full System Architecture](#1-full-system-architecture)
-  - [2. Frontend Architecture](#2-frontend-architecture)
-  - [3. Backend Architecture](#3-backend-architecture)
-  - [4. Telegram Bot Architecture](#4-telegram-bot-architecture)
-  - [5. Deployment & DevOps Architecture](#5-deployment--devops-architecture-with-uptimerobot-keep-alive)
-- [🛠️ Technology Stack](#️-technology-stack)
-- [📂 Project Architecture & Directory Structure](#-project-architecture--directory-structure)
-- [📋 Prerequisites](#-prerequisites)
-- [⚡ Quick Start Guide](#-quick-start-guide)
-  - [Terminal Navigation Guide](#terminal-navigation-guide-backend-vs-frontend)
-  - [Step 1: Clone the Repository](#step-1-clone-the-repository)
-  - [Step 2: Database Setup (PostgreSQL)](#step-2-database-setup-postgresql)
-  - [Step 3: Backend Setup](#step-3-backend-setup-terminal-1--cd-backend)
-  - [Step 4: Frontend Setup](#step-4-frontend-setup-terminal-2--cd-frontend)
-- [🎯 Demo Accounts & Ready-to-Test Dataset](#-demo-accounts--ready-to-test-dataset)
-- [🤖 Telegram Bot Quick Start](#-telegram-bot-quick-start)
-- [🛠️ Django Management Commands](#️-django-management-commands)
-- [🧪 Running Automated Tests](#-running-automated-tests)
-- [📚 In-Depth Documentation](#-in-depth-documentation)
-- [📄 License & University Context](#-license--university-context)
+</div>
 
 ---
 
-## 🚀 Live Production Deployments
+## About the Project
 
-| Component | Platform | Live URL / Handle | Status |
+**CareerLens** is a team full-stack web application built for our **Python Programming II** assignment at **Angkor University**. It connects university students, recent graduates, and employers inside one recruitment platform covering job discovery, an end-to-end **Applicant Tracking System (ATS)**, an in-house **Machine Learning job-matching engine**, **BYOK Google Gemini AI career tools**, and a **Telegram recruitment bot**.
+
+- **End-to-end hiring workflow:** Supports three role-based portals (`CANDIDATE`, `COMPANY`, and `ADMIN`) from vacancy publishing and applications to interviews, formal offers, direct messaging, and audit logs.
+- **Built to practice Python at scale:** Combines Django 5.2 REST Framework, SimpleJWT, PostgreSQL/Neon, local `sentence-transformers` + `LightGBM` ML inference, PDF resume parsing, Telegram webhook handling, and automated testing.
+- **Bilingual & accessible UX:** Supports English (`en`) and Khmer (`km`) via `i18next`, dark/light theming, responsive layouts, and deep-link redirects between Telegram and the web app.
+
+---
+
+## Key Highlights
+
+- **Role-Based ATS Pipeline (`CANDIDATE`, `COMPANY`, `ADMIN`):** Stateless JWT authentication (`SimpleJWT`) with silent token refresh, immutable status history (`APPLIED` → `REVIEWING` → `SHORTLISTED` → `INTERVIEW` → `OFFERED` / `REJECTED`), interview scheduling with meeting links, formal offer acceptance/decline flows, and private recruiter notes.
+- **In-House ML Best-Fit Job Matching (`apps/ml_engine`):** Zero-external-API relevance engine pairing **`sentence-transformers/all-MiniLM-L6-v2`** (384-dim semantic embeddings with LRU caching) and a regularized **`LightGBM` Regressor** (`v1.0-lightgbm`) over **15 continuous features**. Results decompose into 5 explainable sub-score meters and are cached in PostgreSQL (`CandidateJobMatchCache`).
+- **BYOK Google Gemini AI Career Toolkit:** Zero-paywall **Bring-Your-Own-Key** integration supporting `gemini-3.5-flash-lite` (default) with fallbacks (`gemini-3.8-flash`, `gemini-3.1-flash-lite`, `gemini-2.5-flash-lite`) for resume diagnosis, multi-version CV Studio improvements, career roadmaps, and an AI Interview Preparation Coach.
+- **Dual-Engine PDF Resume Parsing:** Extracts candidate CV text using `pdfplumber` (primary) with a `pypdf` fallback and maps skills through a canonical technology normalizer (`React.js` → `React`, `drf` → `Django REST Framework`, `k8s` → `Kubernetes`).
+- **Live Telegram Recruitment Bot (`@careerlens_jobs_bot`):** Webhook-powered mobile assistant supporting `/start`, `/help`, `/jobs`, `/remote`, `/internships` (`/intern`), `/search`, and `/job` with timing-safe secret token verification, HTML-escaped job cards, and deep links back to `careerlens-2k26.vercel.app`.
+- **Production Security & Reliability:** Custom `ProductionSecurityMiddleware` (10 MB payload cap / HTTP 413, IP burst limit / HTTP 429), proxy-safe DRF rate throttles, PostgreSQL advisory-locked auto-migrations on WSGI boot (`startup_migrations.py`), multi-threaded Gunicorn (`gthread`, 2 workers × 4 threads), and `/api/health/` readiness probing.
+
+---
+
+## Core Modules
+
+| Module | Source | Key Features | Technical Details |
 | :--- | :--- | :--- | :--- |
-| **Frontend Web App** | Vercel (Edge CDN) | [https://careerlens-ivory-ten.vercel.app](https://careerlens-ivory-ten.vercel.app) | 🟢 Live |
-| **Backend REST API** | Render (Web Service) | [https://careerlens-api-fh3x.onrender.com](https://careerlens-api-fh3x.onrender.com) | 🟢 Live |
-| **Telegram Bot** | Telegram Cloud | [@careerlens_jobs_bot](https://t.me/careerlens_jobs_bot) | 🟢 Active |
-| **Database** | Neon Serverless | Hosted PostgreSQL 16 over SSL (`sslmode=require`) | 🟢 Connected |
-| **Keep-Alive Monitor** | UptimeRobot | Pings every 10 min (Prevents Render cold starts) | 🟢 Active (100% Uptime) |
+| **Accounts & RBAC** | `backend/apps/accounts/` | Custom `User`, candidate & company profiles, skills, password reset emails, audit logs | 5 models, `SimpleJWT`, role escalation guards, `seed_demo_data` & `clear_demo_data` commands |
+| **Jobs & Discovery** | `backend/apps/jobs/` | Vacancies, categories, global skill taxonomy, saved jobs, roadmaps, recommendations | 7 models, `CandidateJobMatchCache`, `CandidateRoadmap`, filters & search |
+| **ATS & Applications** | `backend/apps/applications/` | Applications, status history, interviews, formal offers, notes, AI interview prep | 6 models, candidate ranking, transition tracking, `interview_prep_service.py` |
+| **ML Matching Engine** | `backend/apps/ml_engine/` | Semantic embeddings, 15-feature extraction, LightGBM scoring, explainability | `all-MiniLM-L6-v2` singleton, `matching_model_v1.joblib` (~94 KB), `normalizer.py`, `explainer.py` |
+| **Resumes & Gemini AI** | `backend/apps/resumes/` | Resume uploads, versioning, CV Studio diagnosis & improvements, usage quotas | 3 models, `pdfplumber` + `pypdf` extraction, BYOK Gemini multi-model fallback |
+| **Messaging & Alerts** | `backend/apps/messaging/` | Direct candidate–recruiter chat and in-app notifications | 2 models, recipient tamper-prevention (read-state only), unread counts |
+| **Telegram Bot** | `backend/apps/telegram_bot/` | Mobile job browsing, remote/internship commands, keyword search, deep links | `pyTelegramBotAPI` webhook (`/api/telegram/webhook/`), polling & webhook CLI commands |
+| **Platform Core** | `backend/config/` | URL routing, health check, edge security, throttling, startup migrations | `ProductionSecurityMiddleware`, `ProxySafe*RateThrottle`, `pg_advisory_lock` boot migrations |
+| **React 19 Web Client** | `frontend/src/` | Public landing, Auth flow, Candidate / Company / Admin portals, EN/KM i18n | React 19, Vite 8 manual vendor chunks, Tailwind CSS v4, `safeLazy` routes, Recharts |
+| **Automated Tests** | `backend/`, `tests/e2e/`, `backend-api-test/` | Django unit/security tests, Playwright E2E workflows, standalone API test runner | `tests_security.py`, `tests_health.py`, role-based E2E specs (`admin`, `auth`, `candidate`, `company`) |
 
 ---
 
-## 👥 Development Team & Responsibilities
-
-The CareerLens platform was engineered by a specialized team of **4 members**:
-
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                    Lay Kimhoung (Team Leader)                           │
-│  Backend REST API • PostgreSQL Database • Telegram Bot • DevOps/Deploy  │
-│                   & Supporting Frontend Architecture                    │
-└───────────────────┬─────────────────────────────────┬───────────────────┘
-                    │                                 │
-                    ▼                                 ▼
-       ┌─────────────────────────┐       ┌─────────────────────────┐
-       │        Eiv Youe         │       │        Sokun En         │
-       │   Frontend Engineer     │       │   Frontend Engineer     │
-       │  All Dashboards & ATS   │       │ Landing Page & Auth Flow│
-       │(Candidate/Company/Admin)│       │  (Home, Login, Register)│
-       └─────────────────────────┘       └─────────────────────────┘
-```
-
-| Member | Role | Primary Responsibilities | Owned Scope & Key Files |
-| :--- | :--- | :--- | :--- |
-| **Lay Kimhoung**<br>*(Team Leader)* | Lead Architect,<br>Backend & DevOps | • Django 5.2 REST API architecture & modular app design<br>• Database schema, indexing, migrations & idempotent seeders<br>• Telegram Bot integration (`@careerlens_jobs_bot`) & webhook<br>• Cloud deployment (Vercel, Render, Neon, UptimeRobot 24/7)<br>• Supporting Frontend: `safeLazy` code splitting, `ProtectedRoute` deep linking, BYOK Gemini AI validation | `backend/apps/` (all apps)<br>`backend/config/`<br>`backend/Procfile`<br>`frontend/src/routes/AppRoutes.jsx`<br>`frontend/src/components/common/ProtectedRoute.jsx`<br>`frontend/vercel.json`<br>`frontend/vite.config.js` |
-| **Eiv Youe** | Frontend Engineer | • Candidate ATS Dashboard (Applications, Status tracker, Saved jobs)<br>• Recruiter ATS Workspace (Job management, Applicant pipeline, Interview scheduler, Offer management)<br>• Administrator Management Portal (User directory, Platform KPIs, Audit logs) | `frontend/src/pages/candidate/`<br>`frontend/src/pages/company/`<br>`frontend/src/pages/admin/`<br>`frontend/src/components/candidate/`<br>`frontend/src/components/company/`<br>`frontend/src/components/admin/` |
-| **Sokun En** | Frontend Engineer | • Public Landing Page (`Home.jsx`) with responsive layout & dark/light theme<br>• Interactive Telegram Bot showcase with simulated chat<br>• Authentication flow (`AuthPage.jsx`: Login, Register, Password Reset, Role Switcher)<br>• Public navigation bar and footer | `frontend/src/pages/landing/Home/`<br>`frontend/src/pages/auth/`<br>`frontend/src/components/landing/`<br>`frontend/src/layouts/MainLayout.jsx` |
-| **Chhoung Chandana** | Project Tester & QA | • Quality assurance across all user journeys (Candidate, Company, Admin)<br>• End-to-end recruitment flow verification (Job posting, ATS stages, Interview scheduling)<br>• Telegram bot interaction & responsiveness testing<br>• Multi-language (EN/KM) and light/dark theme verification | `docs/TESTING.md`<br>Branch: `frontend/dana` |
-
----
-
-## 🌟 Key Features
-
-- **Role-Based Access Control (RBAC)**: Secure stateless JWT authentication supporting dedicated roles: `CANDIDATE`, `COMPANY`, and `ADMIN`.
-- **Telegram Bot Assistant (`@careerlens_jobs_bot`)**:
-  - Live Telegram bot enabling students to discover jobs, browse vacancies, and search by keywords directly on mobile.
-  - Interactive deep links direct candidates straight to the job application page on the web app.
-  - Interactive landing page showcase with live status indicator and light/dark mode support.
-- **Google Gemini AI Integration (Bring-Your-Own-Key)**:
-  - Universal multi-model Gemini support (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) for automated resume analysis and tailored career roadmaps.
-  - Zero-paywall BYOK architecture allowing candidates to input their own free Gemini API key.
-- **Enterprise-Grade ATS Pipeline**:
-  - Full candidate lifecycle: `APPLIED` $\to$ `REVIEWING` $\to$ `INTERVIEW` $\to$ `OFFERED` $\to$ `REJECTED`.
-  - Recruiter interview scheduling with Google Meet/Zoom links and formal offer generation.
-- **High-Performance Frontend**:
-  - Dynamic route code-splitting via `safeLazy` reduces initial bundle size from **1.36 MB down to 40.7 kB** (97% reduction).
-  - Rollup vendor chunking (`vendor-react`, `vendor-charts`, `vendor-icons`).
-  - Auto-recovering `<Suspense>` boundary protects against stale chunk hashes on new deployments.
-  - Smart post-auth deep-link preservation (`?redirect=...`).
-  - Futuristic Sci-Fi 404 page (`/404` and wildcard `*`) with role-aware return navigation.
-- **24/7 Cloud Architecture with Zero Cold Starts**:
-  - Multi-threaded Gunicorn (`gthread` with 2 workers and 4 threads = 8 concurrent request handlers).
-  - Continuous UptimeRobot keep-alive monitor pings the Render service every 10 minutes, keeping the server perpetually awake within the free 750 monthly hours limit.
-
----
-
-## 📐 System Architectures
-
-### 1. Full System Architecture
+## Architecture
 
 ```mermaid
-flowchart TD
-    subgraph Clients["Clients & Edge Traffic"]
-        Browser["Desktop & Mobile Browsers<br>(Candidates / Recruiters / Admins)"]
-        TelegramUser["Telegram Mobile / Desktop App<br>(Job Seekers)"]
-        UptimeRobot["UptimeRobot Monitor<br>(HTTP Ping every 10 min)"]
-    end
+flowchart LR
+    Browser["Web Browser\n(Candidate / Company / Admin)"]
+    TGUser["Telegram User\n(@careerlens_jobs_bot)"]
+    Uptime["UptimeRobot\n(10-min Keep-Alive Ping)"]
 
-    subgraph CDN["Edge & Frontend Layer (Vercel)"]
-        VercelEdge["Vercel Global Edge CDN<br>(SPA Rewrites via vercel.json)"]
-        ReactApp["React 19 + Vite 8 SPA<br>(Code-Split Chunks: 40.7 kB initial)"]
-    end
+    Vercel["Vercel Edge CDN\n(React 19 + Vite 8 SPA)"]
+    API["Render Web Service\n(Django 5.2 + Gunicorn gthread)"]
 
-    subgraph BackendLayer["Application Layer (Render)"]
-        RenderService["Render Web Service (Linux Container)"]
-        Gunicorn["Gunicorn WSGI Server<br>(2 Workers x 4 Threads = 8 gthreads)"]
-        DjangoCore["Django 5.2 REST Framework<br>(JWT Auth • DRF Serializers • CORS)"]
-        WhiteNoise["WhiteNoise Static Engine"]
-    end
+    Apps["7 Django Apps\n(accounts · jobs · applications · resumes\nml_engine · messaging · telegram_bot)"]
+    ML["In-House ML Engine\n(all-MiniLM-L6-v2 + LightGBM v1.0)"]
+    DB[("Neon PostgreSQL 16\n(23 Models · SSL)")]
+    TGCloud["Telegram Bot API Cloud"]
+    Gemini["Google Gemini API\n(BYOK Multi-Model)"]
 
-    subgraph ExternalServices["External Cloud APIs"]
-        TelegramCloud["Telegram Bot API Cloud<br>(Webhook Push & Inline Keyboards)"]
-        GeminiAPI["Google Gemini AI API<br>(BYOK Multi-Model Validation)"]
-    end
-
-    subgraph DataLayer["Persistence Layer (Neon)"]
-        NeonDB[("Neon Serverless PostgreSQL 16<br>SSL Encrypted - Auto-Scale")]
-    end
-
-    Browser -->|"HTTPS"| VercelEdge
-    VercelEdge --> ReactApp
-    ReactApp -->|"REST API / Bearer JWT"| RenderService
-
-    TelegramUser -->|"Send /start or /jobs"| TelegramCloud
-    TelegramCloud -->|"Webhook POST: /api/telegram/webhook/"| RenderService
-
-    UptimeRobot -->|"HTTP GET: /api/telegram/webhook/"| RenderService
-
-    RenderService --> Gunicorn
-    Gunicorn --> WhiteNoise
-    Gunicorn --> DjangoCore
-
-    DjangoCore -->|"PostgreSQL Wire Protocol over SSL"| NeonDB
-    DjangoCore -->|"Telegram Bot Client: pyTelegramBotAPI"| TelegramCloud
-    DjangoCore -->|"Candidate Resume & Roadmap Prompts"| GeminiAPI
+    Browser -->|"HTTPS"| Vercel
+    Vercel -->|"REST API / Bearer JWT"| API
+    TGUser <-->|"Commands & Cards"| TGCloud
+    TGCloud -->|"Webhook POST"| API
+    Uptime -->|"GET /api/health/ or webhook"| API
+    API --> Apps
+    Apps --> ML
+    Apps --> DB
+    Apps <-->|"Optional CV / Roadmap / Prep"| Gemini
 ```
 
----
+### Technical Stack
 
-### 2. Frontend Architecture
-
-```mermaid
-flowchart TD
-    subgraph Core["Entry & State Layer"]
-        IndexHTML["index.html"] --> MainJSX["main.jsx"]
-        MainJSX --> AppJSX["App.jsx"]
-        AppJSX --> AuthProvider["AuthProvider<br>(localStorage Tokens & Current User State)"]
-    end
-
-    subgraph Router["Routing & Code Splitting (AppRoutes.jsx)"]
-        AuthProvider --> BrowserRouter["BrowserRouter"]
-        BrowserRouter --> SafeLazy["safeLazy Dynamic Importer<br>(Chunk auto-retry on deploy hashes)"]
-        SafeLazy --> Suspense["React.Suspense<br>(Global Loading Fallback)"]
-    end
-
-    subgraph Layouts["Layout Shells & Guards"]
-        Suspense --> MainLayout["MainLayout (Public Pages)"]
-        Suspense --> CandidateLayout["CandidateLayout (Protected ATS)"]
-        Suspense --> CompanyLayout["CompanyLayout (Protected Recruiter)"]
-        Suspense --> AdminLayout["AdminLayout (Protected Staff)"]
-        Suspense --> NotFound["NotFound (Sci-Fi 404 with Role Return)"]
-    end
-
-    subgraph Guards["Security Guards"]
-        CandidateLayout --- ProtectedRoute["ProtectedRoute.jsx<br>(Preserves ?redirect= deep links)"]
-        CompanyLayout --- ProtectedRoute
-        AdminLayout --- ProtectedRoute
-    end
-
-    subgraph Pages["Page Modules (Split Chunks)"]
-        MainLayout --> HomePage["Home.jsx (Hero • Telegram Showcase • FAQ)"]
-        MainLayout --> AuthPage["AuthPage.jsx (Login • Register • Reset)"]
-        CandidateLayout --> CandDashboard["Candidate Dashboard & Workspaces"]
-        CompanyLayout --> CompDashboard["Company Dashboard & Pipelines"]
-        AdminLayout --> AdminDashboard["Admin Dashboard & Audit Logs"]
-    end
-
-    subgraph Bundler["Vite 8 Rolldown Optimization"]
-        HomePage & AuthPage & CandDashboard & CompDashboard & AdminDashboard --> VendorReact["vendor-react (165 kB)"]
-        CompDashboard & AdminDashboard --> VendorCharts["vendor-charts (380 kB)"]
-        HomePage & CandDashboard --> VendorIcons["vendor-icons (17 kB)"]
-    end
-```
+| Layer | Technology |
+| :--- | :--- |
+| **Backend & API** | Python 3.12, Django `5.2.17`, Django REST Framework `3.18.1`, SimpleJWT `5.5.1` |
+| **ML & Document Parsing** | `lightgbm 4.7.0`, `sentence-transformers 6.3.0` (`all-MiniLM-L6-v2`), `scikit-learn 1.9.1`, `torch 2.15.0`, `transformers 5.23.0`, `numpy 2.5.5`, `scipy 1.18.1`, `joblib 1.6.0`, `pdfplumber 0.11.10`, `pypdf 7.1.1` |
+| **AI Assistant (BYOK)** | Google Gemini REST API (`gemini-3.5-flash-lite` default, with fallbacks) |
+| **Database** | PostgreSQL 16 (Neon Serverless, SSL), `psycopg 3.3.6`, `dj-database-url 2.3.0` |
+| **Frontend** | React `19.2.8`, Vite `8.3.0`, Tailwind CSS `4.3.3`, React Router `7.18.4`, Axios `1.20.0`, `i18next 26.4.4`, Recharts `3.10.1`, `lucide-react`, `lottie-react`, `ogl` |
+| **Messaging Bot** | `pyTelegramBotAPI 4.26.0` (webhook + polling mode) |
+| **Serving & DevOps** | Gunicorn `23.0.0` (`gthread`), WhiteNoise `6.9.0`, Vercel, Render, UptimeRobot |
+| **Testing** | Django `TestCase`, Playwright (`@playwright/test 1.65.1`), `backend-api-test/run_tests.py` |
 
 ---
 
-### 3. Backend Architecture
-
-```mermaid
-flowchart TD
-    subgraph Entry["Server Gateway"]
-        IncomingRequest["Incoming HTTP Request"] --> WhiteNoise["WhiteNoise Middleware<br>(Compressed Static Assets)"]
-        WhiteNoise --> CORSMiddleware["CORS Middleware<br>(Vercel Allowed Origins)"]
-        CORSMiddleware --> SecurityMiddleware["Security & SSL Redirect Middleware"]
-    end
-
-    subgraph Dispatcher["Django URL Routing (config/urls.py)"]
-        SecurityMiddleware --> RootRouter{"Route Dispatcher"}
-        RootRouter -->|/api/auth/| AppAccounts["apps.accounts<br>(User, CandidateProfile, CompanyProfile, AuditLog)"]
-        RootRouter -->|/api/jobs/| AppJobs["apps.jobs<br>(Job, Skill, JobSkill, SavedJob, Roadmap)"]
-        RootRouter -->|/api/applications/| AppApplications["apps.applications<br>(Application, StatusHistory, Interview, Offer, Notes)"]
-        RootRouter -->|/api/messages/| AppMessaging["apps.messaging<br>(Message, Notification)"]
-        RootRouter -->|/api/resumes/| AppResumes["apps.resumes<br>(Resume, ResumeVersion, Gemini AI Studio)"]
-        RootRouter -->|/api/telegram/| AppTelegram["apps.telegram_bot<br>(Webhook Handler & Bot Dispatcher)"]
-    end
-
-    subgraph Processing["Business & Security Logic"]
-        AppAccounts & AppJobs & AppApplications & AppResumes --> SimpleJWT["SimpleJWT Authenticator"]
-        AppAccounts & AppJobs & AppApplications & AppResumes --> RolePermissions["DRF Permissions<br>(IsCandidateUser, IsCompanyUser, IsAdminUserRole)"]
-        AppAccounts & AppJobs & AppApplications & AppResumes --> ModelAudit["Model Audit Logging"]
-    end
-
-    subgraph Database["Database Access"]
-        RolePermissions --> DjangoORM["Django ORM (dj-database-url)"]
-        DjangoORM --> NeonPostgres[("Neon PostgreSQL 16<br>(Transactions & Connection Pool)")]
-    end
-```
-
----
-
-### 4. Telegram Bot Architecture
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Candidate as Job Seeker (Telegram App)
-    participant TeleCloud as Telegram Bot API Cloud
-    participant Webhook as Render: /api/telegram/webhook/
-    participant BotDispatcher as apps.telegram_bot.bot
-    participant DB as Neon PostgreSQL
-    actor WebApp as Vercel: CareerLens Web App
-
-    Candidate->>TeleCloud: Sends /jobs or searches "Python"
-    TeleCloud->>Webhook: HTTPS POST Update JSON (X-Telegram-Bot-Api-Secret-Token)
-    Webhook->>Webhook: Validate Secret Token Header
-    Webhook->>BotDispatcher: process_telegram_update(update_dict)
-    BotDispatcher->>DB: Query published active jobs (Filter by keyword / location)
-    DB-->>BotDispatcher: Returns Matching Job QuerySet
-    BotDispatcher->>BotDispatcher: Format HTML Cards (html.escape & safe truncate)
-    BotDispatcher->>BotDispatcher: Append Deep Link: https://careerlens-ivory-ten.vercel.app/jobs/{id}
-    BotDispatcher-->>TeleCloud: Send message with inline keyboard & persistent menu
-    TeleCloud-->>Candidate: Renders interactive Job Card
-    Candidate->>WebApp: Clicks "Apply on CareerLens 🌐"
-    WebApp->>Candidate: Directs to Job Details (Prompts login if unauthenticated, then auto-resumes application)
-```
-
----
-
-### 5. Deployment & DevOps Architecture (with UptimeRobot Keep-Alive)
-
-```mermaid
-flowchart TD
-    subgraph Repo["Source Repository (GitHub)"]
-        GitRepo["Laykimhoung/careerlens<br>(Branch: backend/kimhoung)"]
-    end
-
-    subgraph VercelCI["Frontend Deployment (Vercel)"]
-        GitRepo -->|"Webhook Trigger on Push"| VercelBuild["Vercel Build Pipeline<br>(npm run build)"]
-        VercelBuild --> VercelCDN["Vercel Edge Network<br>(careerlens-ivory-ten.vercel.app)"]
-        VercelCDN --> Rewrites["SPA Wildcard Rewrites<br>(vercel.json to /index.html)"]
-    end
-
-    subgraph RenderCI["Backend Deployment (Render)"]
-        GitRepo -->|"Webhook Trigger on Push"| RenderBuild["Render Build Pipeline<br>(pip install & collectstatic)"]
-        RenderBuild --> RenderWeb["Render Web Service<br>(careerlens-api-fh3x.onrender.com)"]
-        RenderWeb --> GunicornProc["Procfile: gunicorn config.wsgi:application<br>(2 Workers x 4 Threads = 8 gthreads)"]
-    end
-
-    subgraph KeepAlive["Uptime & Keep-Alive System"]
-        UptimeRobot["UptimeRobot Cloud Monitor<br>(HTTP Ping Every 10 Minutes)"]
-        UptimeRobot -->|"HTTP GET: /api/telegram/webhook/"| RenderWeb
-        NoteKeepAlive["Prevents 15-min Render Inactivity Sleep<br>Math: 31 days x 24h = 744h / month<br>Fits safely within 750 free hours quota"] --- UptimeRobot
-    end
-
-    subgraph NeonCloud["Database Cloud (Neon)"]
-        RenderWeb -->|"Encrypted Connection Pool - SSL Required"| NeonDB[("Neon Serverless PostgreSQL 16")]
-    end
-```
-
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technologies | Description |
-| :--- | :--- | :--- |
-| **Backend API** | Python 3.12, Django 5.2, Django REST Framework, SimpleJWT | High-speed RESTful API with modular architecture and role-based permissions |
-| **Concurrency** | Gunicorn with `gthread` (2 workers $\times$ 4 threads) | Handles 8 concurrent requests simultaneously with 120s timeout |
-| **Database** | PostgreSQL 16 (Neon Serverless), Psycopg 3 | Serverless relational database with SSL encryption and automated branching |
-| **Frontend UI** | React 19, Vite 8, Tailwind CSS v4, Axios, React Router v7 | Single-page application with dynamic code-splitting and responsive layout |
-| **Telegram Bot** | pyTelegramBotAPI (`telebot`), Telegram Bot Webhook | Mobile recruitment bot with natural language search and deep links |
-| **Artificial Intelligence**| Google Gemini API (`@google/genai`, REST) | Multi-model Bring-Your-Own-Key resume analyzer and career roadmap generator |
-| **DevOps & Monitoring** | Vercel Edge CDN, Render Linux Web Service, UptimeRobot | Zero-cost production infrastructure with 24/7 uptime monitoring |
-
----
-
-## 📂 Project Architecture & Directory Structure
+## Repository Structure
 
 ```text
 CareerLens/
-├── backend/                       # Django REST API application
+├── backend/                          # Django 5.2 REST API & ML engine
 │   ├── apps/
-│   │   ├── accounts/              # User accounts, CandidateProfile, CompanyProfile, AuditLog
-│   │   │   └── management/        # Seeding commands (seed_demo_data, clear_demo_data)
-│   │   ├── jobs/                  # Jobs, Skills, JobSkills, SavedJobs, Career Roadmap
-│   │   ├── applications/          # Applications, Status History, Interviews, Offers, Notes
-│   │   ├── messaging/             # Direct Messages and Notifications
-│   │   ├── resumes/               # Resume upload, Gemini AI Analyzer, CV Studio, Versions
-│   │   └── telegram_bot/          # Telegram Bot webhook, command router, message formatters
-│   ├── config/                    # Django project configuration (settings.py, urls.py, wsgi.py)
-│   ├── media/                     # Uploaded media (resumes, avatars)
-│   ├── staticfiles/               # WhiteNoise collected static assets
-│   ├── Procfile                   # Multi-threaded Gunicorn production deployment command
-│   ├── requirements.txt           # Python dependencies
-│   ├── .env.example               # Backend environment variables template
-│   └── manage.py                  # Django CLI entry point
-├── frontend/                      # React 19 + Vite 8 frontend application
+│   │   ├── accounts/                 # Auth, RBAC, profiles, audit logs & seed commands
+│   │   ├── applications/             # ATS pipeline, interviews, offers, notes, AI prep
+│   │   ├── jobs/                     # Jobs, categories, skills, saved jobs & roadmaps
+│   │   ├── messaging/                # Direct messages & notifications
+│   │   ├── ml_engine/                # MiniLM embedder, normalizer, features, LightGBM artifact & trainer
+│   │   ├── resumes/                  # PDF parsing, CV versions & BYOK Gemini service
+│   │   └── telegram_bot/             # Webhook endpoint, bot handlers & CLI commands
+│   ├── config/                       # settings, urls, wsgi, startup_migrations, middleware, throttles, tests
+│   ├── templates/                    # Admin & HTML email templates
+│   ├── manage.py                     # Django CLI entry point
+│   ├── Procfile                      # Render start command (migrate + Gunicorn gthread)
+│   ├── requirements.txt              # Pinned Python dependencies
+│   └── .env.example                  # Backend environment template
+├── frontend/                         # React 19 + Vite 8 SPA
+│   ├── public/                       # favicon.svg & icons.svg
 │   ├── src/
-│   │   ├── components/            # Reusable UI components (candidate, company, admin, landing)
-│   │   ├── context/               # AuthContext global state
-│   │   ├── layouts/               # MainLayout, CandidateLayout, CompanyLayout, AdminLayout
-│   │   ├── pages/                 # Route pages (Home, AuthPage, Dashboards, Sci-Fi NotFound)
-│   │   ├── routes/                # AppRoutes.jsx with safeLazy dynamic code splitting
-│   │   └── services/              # API clients and HTTP interceptors
-│   ├── vercel.json                # Vercel SPA route rewrite rules
-│   ├── vite.config.js             # Vite 8 config with vendor chunk optimization
-│   ├── package.json               # Node.js dependencies
-│   └── .env.example               # Frontend environment template
-├── docs/                          # In-depth architectural documentation
-│   ├── DEPLOYMENT.md              # Vercel + Render + Neon + UptimeRobot guide
-│   ├── FRONTEND_ARCHITECTURE.md   # Component hierarchy, lazy loading, deep links
-│   ├── API.md                     # Comprehensive REST API and Telegram Webhook reference
-│   ├── DATABASE.md                # Relational schema, ERD, and table definitions
-│   └── TEAM_WORKFLOW.md           # 3-developer team workflow, ownership, and Git rules
-└── README.md                      # Root documentation and quick-start guide
+│   │   ├── components/               # admin, candidate, company, common & landing components
+│   │   ├── context/                  # Auth, Theme, Language & UI providers
+│   │   ├── layouts/                  # Main, Candidate, Company & Admin layouts
+│   │   ├── locales/                  # en.js & km.js translations
+│   │   ├── pages/                    # landing, auth, candidate, company, admin & common/NotFound
+│   │   ├── routes/                   # AppRoutes.jsx with safeLazy code splitting
+│   │   └── services/                 # Axios API client & service modules
+│   ├── vercel.json                   # Vercel SPA rewrites & security headers
+│   ├── vite.config.js                # Rollup vendor chunking config
+│   ├── package.json                  # Frontend dependencies & scripts
+│   └── .env.example                  # Frontend environment template
+├── data/                             # synthetic_matching_data.json & human_reviewed_benchmark.json
+├── scripts/                          # dev.bat, build.sh, generate_training_data.py, experiment_embeddings.py
+├── tests/e2e/                        # Playwright E2E specs (admin, auth, candidate, company, public, shared)
+├── backend-api-test/                 # Standalone Python API test runner (run_tests.py)
+├── docs/                             # Architecture, API, DB, ML, deployment, workflow & QA docs
+├── Procfile                          # Root Gunicorn Procfile
+├── vercel.json                       # Root Vercel headers & SPA rewrites
+├── playwright.config.js              # Playwright configuration
+└── README.md
 ```
 
 ---
 
-## 📋 Prerequisites
+## Live Deployments
 
-Before running CareerLens locally, ensure you have installed:
-
-1. **Git**: [Download Git](https://git-scm.com/)
-2. **Python** (version 3.10 to 3.12+): [Download Python](https://www.python.org/downloads/)
-3. **Node.js** (version 18.x or 20.x+) & **npm**: [Download Node.js](https://nodejs.org/)
-4. **PostgreSQL** (version 14 or higher): [Download PostgreSQL](https://www.postgresql.org/download/) or run via Docker.
+| Component | Platform | URL / Handle |
+| :--- | :--- | :--- |
+| **Frontend Web App** | Vercel (Edge CDN) | [https://careerlens-2k26.vercel.app](https://careerlens-2k26.vercel.app) |
+| **Backend REST API** | Render (Web Service) | https://careerlens-api-fh3x.onrender.com |
+| **Telegram Bot** | Telegram Cloud | [@careerlens_jobs_bot](https://t.me/careerlens_jobs_bot) |
+| **Database** | Neon Serverless | Hosted PostgreSQL 16 (`sslmode=require`) |
 
 ---
 
-## ⚡ Quick Start Guide
+## Getting Started
+
+### Prerequisites
+
+Before running CareerLens locally, make sure you have installed:
+
+1. **Git**: [Download Git](https://git-scm.com/)
+2. **Python** (`3.10`–`3.12+`, with `pip` and `venv`): [Download Python](https://www.python.org/downloads/)
+3. **Node.js** (`18+` or `20+`) & **npm**: [Download Node.js](https://nodejs.org/)
+4. **PostgreSQL** (`14+`): [Download PostgreSQL](https://www.postgresql.org/download/) or use [Neon Serverless](https://neon.tech/)
+5. *(Optional)* A **Telegram Bot Token** from `@BotFather` for local bot polling, and a free **Google Gemini API Key** for BYOK AI features
 
 ### Terminal Navigation Guide (Backend vs. Frontend)
 
 > [!IMPORTANT]
-> **Understanding Full-Stack Terminals**:
-> CareerLens consists of **two independent applications** that communicate over HTTP and must run at the same time:
-> 1. **Backend (Django REST API)** $\longrightarrow$ Located in `backend/`
-> 2. **Frontend (React + Vite UI)** $\longrightarrow$ Located in `frontend/`
+> CareerLens consists of **two independent applications** that communicate over HTTP and must run at the same time. Open **two separate terminal windows** side-by-side:
 >
-> You will need **two separate terminal windows** open side-by-side:
->
-> | Task / Command | Which Directory to `cd` into? | Which Terminal? | Example Commands |
+> | Task / Command | Directory | Terminal | Example Commands |
 > | :--- | :--- | :--- | :--- |
 > | **Python / Django / Database** | `cd backend` | **Terminal 1** (Backend) | `python manage.py migrate`<br>`python manage.py seed_demo_data`<br>`python manage.py runserver` |
 > | **Node / React / Vite UI** | `cd frontend` | **Terminal 2** (Frontend) | `npm install`<br>`npm run dev` |
@@ -396,49 +200,47 @@ git clone https://github.com/Laykimhoung/careerlens.git
 cd CareerLens
 ```
 
----
-
 ### Step 2: Database Setup (PostgreSQL)
 
-Make sure your PostgreSQL service is running. Create a dedicated database:
+Ensure your PostgreSQL service is running and create a dedicated database:
 
 ```sql
 CREATE DATABASE careerlens_db;
 ```
 
----
+*(If you use Neon Serverless PostgreSQL, skip this step and use your `DATABASE_URL` connection string in `backend/.env`.)*
 
 ### Step 3: Backend Setup (Terminal 1 — `cd backend`)
 
-1. **Navigate to the backend directory**:
+1. **Navigate to the backend directory:**
    ```bash
    cd backend
    ```
 
-2. **Create and activate a virtual environment**:
-   - **Windows**:
-     ```bash
+2. **Create and activate a virtual environment:**
+   - **Windows (PowerShell):**
+     ```powershell
      python -m venv .venv
      .venv\Scripts\activate
      ```
-   - **macOS / Linux**:
+   - **macOS / Linux:**
      ```bash
      python3 -m venv .venv
      source .venv/bin/activate
      ```
 
-3. **Install Python dependencies**:
+3. **Install Python dependencies:**
    ```bash
    pip install --upgrade pip
    pip install -r requirements.txt
    ```
 
-4. **Configure Environment Variables**:
-   Copy the example environment file:
-   - **Windows (PowerShell)**: `Copy-Item .env.example .env`
-   - **macOS / Linux**: `cp .env.example .env`
+4. **Configure environment variables:**
+   Copy the example file:
+   - **Windows (PowerShell):** `Copy-Item .env.example .env`
+   - **macOS / Linux:** `cp .env.example .env`
 
-   Edit `backend/.env` with your database credentials:
+   Edit `backend/.env` with your secret key and PostgreSQL credentials:
    ```env
    SECRET_KEY=your-secure-random-secret-key
    DEBUG=True
@@ -450,66 +252,68 @@ CREATE DATABASE careerlens_db;
    DB_HOST=127.0.0.1
    DB_PORT=5432
 
-   # Optional Telegram bot token (for local bot polling)
-   # TELEGRAM_BOT_TOKEN=your_telegram_bot_token_from_botfather
+   # Optional: Telegram bot token (for local bot polling)
+   # TELEGRAM_BOT_TOKEN=your_bot_token_from_botfather
    ```
 
-5. **Apply Database Migrations**:
+5. **Apply database migrations:**
    ```bash
    python manage.py migrate
    ```
 
-6. **Seed Realistic Demo Data**:
-   Populate the database with a pre-configured, realistic dataset (24 IT jobs across 9 companies, 5 candidates, applications, interviews, offers, and direct messages):
+6. **Seed realistic demo data:**
+   Populate the database with 24 IT jobs across 9 companies, 5 candidates, 1 admin, applications, interviews, offers, and messages:
    ```bash
    python manage.py seed_demo_data
    ```
 
-7. **Start the Django Development Server**:
+7. **Start the Django development server:**
    ```bash
    python manage.py runserver
    ```
-   The backend API is now running at: **`http://127.0.0.1:8000/`**
-
----
+   The backend API is now running at **`http://127.0.0.1:8000/`**.
 
 ### Step 4: Frontend Setup (Terminal 2 — `cd frontend`)
 
-1. **Open a new terminal window** and navigate to `frontend/`:
+1. **Open a new terminal window and navigate to `frontend/`:**
    ```bash
    cd frontend
    ```
 
-2. **Install Node dependencies**:
+2. **Install Node dependencies:**
    ```bash
    npm install
    ```
 
-3. **Configure Frontend Environment**:
-   Copy the example environment file:
-   - **Windows (PowerShell)**: `Copy-Item .env.example .env`
-   - **macOS / Linux**: `cp .env.example .env`
+3. **Configure frontend environment:**
+   Copy the example file:
+   - **Windows (PowerShell):** `Copy-Item .env.example .env`
+   - **macOS / Linux:** `cp .env.example .env`
 
    Verify `frontend/.env` contains:
    ```env
    VITE_API_URL=http://127.0.0.1:8000/api
    ```
 
-4. **Start the Vite Development Server**:
+4. **Start the Vite development server:**
    ```bash
    npm run dev
    ```
-   The frontend is now running at: **`http://localhost:5173/`**
+   The frontend is now running at **`http://localhost:5173/`**.
+
+> [!TIP]
+> **Windows shortcut:** Once `backend/.venv` and both `.env` files are configured, launch both servers together with `scripts\dev.bat` (or `scripts\dev.bat --bot` to also start Telegram polling).
 
 ---
 
-## 🎯 Demo Accounts & Ready-to-Test Dataset
+## Demo Accounts & Ready-to-Test Dataset
 
 When you run `python manage.py seed_demo_data`, the platform seeds predefined demo accounts:
 
 - **Universal Demo Password:** `CareerLens2026!Demo`
 
 ### 1. Candidate Accounts
+
 | Username | Candidate Name | Education / Major | Pre-loaded Features |
 | :--- | :--- | :--- | :--- |
 | `demo_cand_sreymom` | **Sreymom Meas** | RUPP — Computer Science | Scheduled interview & accepted job offer from Mekong Digital Labs |
@@ -519,6 +323,7 @@ When you run `python manage.py seed_demo_data`, the platform seeds predefined de
 | `demo_cand_piseth` | **Piseth Lim** | NUM — Information Technology | Active applications for IT Intern and Software Tester |
 
 ### 2. Company Recruiter Accounts
+
 | Username | Company | Category | Roles Posted |
 | :--- | :--- | :--- | :--- |
 | `demo_comp_mekong` | **Mekong Digital Labs** | Tech Studio | Frontend Dev, Full-Stack Dev, Junior Web Dev, UI/UX Designer |
@@ -527,18 +332,19 @@ When you run `python manage.py seed_demo_data`, the platform seeds predefined de
 | `demo_comp_aba` | **ABA Bank** | FinTech | Mobile App Developer, Security Engineer |
 | `demo_comp_wing` | **Wing Bank** | FinTech | Backend Developer, DevOps Engineer |
 | `demo_comp_1byte` | **1Byte** | Cloud Provider | Cloud Engineer, Database Administrator |
-| `demo_comp_khmercloud`| **KhmerCloud Solutions** | Cloud Firm | Software Engineer, QA Engineer, Software Tester |
+| `demo_comp_khmercloud` | **KhmerCloud Solutions** | Cloud Firm | Software Engineer, QA Engineer, Software Tester |
 | `demo_comp_angkor` | **Angkor AI Technologies** | AI Lab | Data Analyst, Data Engineer, ML Engineer, AI Engineer |
 | `demo_comp_ppcyber` | **Phnom Penh CyberSec** | Cyber Security | BI Analyst, Technical Support Specialist, IT Intern |
 
 ### 3. Administrator Account
+
 | Username | Role | Permissions | Default Password |
 | :--- | :--- | :--- | :--- |
 | `demo_admin` | `ADMIN` (`is_staff=True`) | Superuser/Staff access for Django Admin and audit verification | `CareerLens2026!Demo` |
 
 ---
 
-## 🤖 Telegram Bot Quick Start
+## Telegram Bot Quick Start
 
 The CareerLens Telegram Bot (`@careerlens_jobs_bot`) allows mobile users to search and discover IT jobs instantly.
 
@@ -552,7 +358,7 @@ The CareerLens Telegram Bot (`@careerlens_jobs_bot`) allows mobile users to sear
 
 ---
 
-## 🛠️ Django Management Commands
+## Django Management Commands
 
 All commands below must be executed from the **`backend/`** directory:
 
@@ -575,7 +381,7 @@ python manage.py run_telegram_bot
 
 ---
 
-## 🧪 Running Automated Tests
+## Running Automated Tests
 
 Run the full Django test suite covering accounts, authentication, jobs, applications, messaging, and the Telegram bot:
 
@@ -584,20 +390,85 @@ cd backend
 python manage.py test apps
 ```
 
+Frontend build, lint, and Playwright E2E tests:
+
+```bash
+# Frontend (run inside frontend/)
+npm run build
+npm run lint
+
+# Playwright E2E tests (run from repo root with app running)
+npx playwright test
+```
+
 ---
 
-## 📚 In-Depth Documentation
+## Roles & Workflows
 
-For detailed architectural specifications and design guides, explore the [`docs/`](docs) directory:
-
-- [**Deployment Guide**](docs/DEPLOYMENT.md): Production deployment on Vercel, Render, Neon, and UptimeRobot keep-alive setup.
-- [**Frontend Architecture**](docs/FRONTEND_ARCHITECTURE.md): Component hierarchy, dynamic code-splitting, route guards, and theme styling.
-- [**API Specification**](docs/API.md): Full REST API endpoint reference, payloads, responses, and Telegram webhook contract.
-- [**Database Schema**](docs/DATABASE.md): Relational models, ER diagram, indexing, and cascade delete policies.
-- [**Team Workflow & Branching**](docs/TEAM_WORKFLOW.md): 3-developer team responsibilities, file ownership, and Git branching rules.
+| Role / Surface | Key Workflows & Commands | Access & Outcome |
+| :--- | :--- | :--- |
+| **Candidate** | Profile & skills, browse/save jobs, **Best-Fit Jobs** (ML-ranked), apply, **CV Studio & Versions**, **Career Roadmap**, **Interview Prep**, direct messaging | Role-gated `/candidate/*`; track applications from `APPLIED` to `OFFERED` |
+| **Company** | Manage profile, post/edit jobs (`min_experience_years`, skills), review applicants, **Candidate Ranking**, internal notes, schedule interviews, issue offers | Role-gated `/company/*`; advance candidates through ATS pipeline stages |
+| **Admin** | Platform KPIs & reports, user/candidate/company directory, verification queue, categories & skills, notifications, settings, immutable audit logs | Role-gated `/admin/*` + Django Admin (`/admin/`); platform governance |
+| **Telegram Bot** | `/start`, `/help`, `/jobs`, `/remote`, `/internships` (`/intern`), `/search <keyword>`, `/job <id>` | Public mobile discovery with deep links straight to web job details |
 
 ---
 
-## 📄 License & University Context
+## Documentation
 
-CareerLens is developed as a University Capstone Project demonstrating modern Web Application Architecture, REST API Design, Micro-services Integration, and Database Engineering. Real company names mentioned in the demo dataset (Smart Axiata, Cellcard, ABA Bank, Wing Bank, 1Byte) are used solely for educational demonstration purposes; all associated job listings are simulated academic content.
+In-depth engineering docs live in [`docs/`](docs/):
+
+| Document | Description |
+| :--- | :--- |
+| [`PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) | System scope, personas, features, and stack overview |
+| [`MATCHING_ML_ARCHITECTURE.md`](docs/MATCHING_ML_ARCHITECTURE.md) | ML pipeline, feature engineering, and scoring architecture |
+| [`MODEL_EVALUATION_REPORT.md`](docs/MODEL_EVALUATION_REPORT.md) | Detailed ML model evaluation report |
+| [`EMBEDDING_EXPERIMENTS.md`](docs/EMBEDDING_EXPERIMENTS.md) | Embedding comparison experiments |
+| [`API.md`](docs/API.md) | REST endpoints and Telegram webhook contract |
+| [`DATABASE.md`](docs/DATABASE.md) | Database schema, ERD, and cascade policies |
+| [`DOMAIN_MODEL.md`](docs/DOMAIN_MODEL.md) | Domain entities and business rules |
+| [`FRONTEND_ARCHITECTURE.md`](docs/FRONTEND_ARCHITECTURE.md) | Routing, code splitting, and component structure |
+| [`THEME_AND_I18N.md`](docs/THEME_AND_I18N.md) | Dark/light theme and EN/KM localization |
+| [`DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Vercel, Render, Neon, and UptimeRobot setup |
+| [`TEAM_WORKFLOW.md`](docs/TEAM_WORKFLOW.md) | Branching, ownership, and team workflow |
+| [`docs/qa/`](docs/qa/) | QA reports and verification notes |
+
+---
+
+## Developers
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    Lay Kimhoung (Team Leader)                           │
+│  Backend REST API • PostgreSQL Database • Telegram Bot • DevOps/Deploy  │
+│         ML Matching Engine • Supporting Frontend Architecture           │
+└───────────────────┬─────────────────────────────────┬───────────────────┘
+                    │                                 │
+                    ▼                                 ▼
+       ┌─────────────────────────┐       ┌─────────────────────────┐
+       │        Eiv Youe         │       │        Sokun En         │
+       │   Frontend Engineer     │       │   Frontend Engineer     │
+       │  All Dashboards & ATS   │       │ Landing Page & Auth Flow│
+       │(Candidate/Company/Admin)│       │  (Home, Login, Register)│
+       └────────────┬────────────┘       └────────────┬────────────┘
+                    │                                 │
+                    └────────────────┬────────────────┘
+                                     ▼
+                       ┌─────────────────────────┐
+                       │    Chhoung Chandana     │
+                       │     Project Tester      │
+                       └─────────────────────────┘
+```
+
+## Academic Context
+
+Developed as a university **Python Programming II** project demonstrating full-stack web architecture, REST API design, applied machine learning, chatbot integration, and cloud deployment. Real company names in the seeded demo dataset (Smart Axiata, Cellcard, ABA Bank, Wing Bank, 1Byte) are used solely for educational demonstration; all associated job listings are simulated academic data.
+
+---
+
+<div align="center">
+
+**CareerLens** — Python Programming II Assignment · **Angkor University**  
+Built by **Lay Kimhoung**, **Eiv Youe**, **Sokun En** & **Chhoung Chandana**
+
+</div>
